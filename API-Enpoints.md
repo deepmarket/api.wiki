@@ -5,21 +5,24 @@
 - [resources](#resources)
 - [jobs](#jobs)
 
-***
-
-##### All endpoints extend from `/api/v1/`
-
+##### All endpoints extend from `/api/v1`
+| Field          | Description                                                   |
+|----------------|---------------------------------------------------------------|
+| Method         | The HTTP method by which to interact with the endpoint.       |
+| endpoint       | The endpoint to interact with.                                |
+| parameters     | The request body sent to the server.                          |
+| requires token | The endpoint requires a jwt token for successful interaction. |
 ***
 
 ### Account (`/account`)
-| Method | endpoint | parameters | Requires Token |
+| method | endpoint | parameters | requires token |
 |--------|----------|------------|----------------|
 | POST   | `/`      | `{firstname, lastname, email, password}` | No |
 | PUT    | `/`      | Not Implemented | Yes |
 | DELETE | `/`      | `{}` |Yes |
 
 ### Authenticate (`/auth`)
-| Method | endpoint | parameters | Requires Token |
+| method | endpoint | parameters | requires token |
 |--------|----------|------------|----------------|
 | POST   | `/login` | `{email, password}` | No    |
 | POST   | `/logout`| `{}`       | Yes            |
