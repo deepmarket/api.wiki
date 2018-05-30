@@ -1,5 +1,5 @@
 #### Overview of the application's endpoints:
-##### All endpoints extend from `/api/v1/`
+
 - [account](#account)
 - [authentication](#authenticate)
 - [resources](#resources)
@@ -7,14 +7,18 @@
 
 ***
 
-### account
+##### All endpoints extend from `/api/v1/`
+
+***
+
+### Account (`/account`)
 | Method | endpoint | parameters | Requires Token |
 |--------|----------|------------|----------------|
 | POST   | `/`      | `{firstname, lastname, email, password}` | No |
 | PUT    | `/`      | Not Implemented | Yes |
 | DELETE | `/`      | `{}` |Yes |
 
-### authenticate
+### Authenticate (`/auth`)
 | Method | endpoint | parameters | Requires Token |
 |--------|----------|------------|----------------|
 | POST   | `/login` | `{email, password}` | No    |
