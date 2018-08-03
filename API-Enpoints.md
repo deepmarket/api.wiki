@@ -6,7 +6,17 @@
 - [jobs](#jobs)
 
 ##### All endpoints extend from `/api/v1`
+
+##### All Responses, at the very least, contain the following information:
+
 | Field          | Description                                                   |
+|----------------|---------------------------------------------------------------|
+| success        | Boolean value stating whether the operation completed.        |
+| error          | Null if success is true; otherwise the error generated.       |
+| message        | Human friendly text describing the interaction with the API.  |
+
+###### The following endpoints are laid out in the following format:
+| Column Header  | Description                                                   |
 |----------------|---------------------------------------------------------------|
 | Method         | The HTTP method by which to interact with the endpoint.       |
 | endpoint       | The endpoint to interact with.                                |
@@ -27,4 +37,10 @@
 | POST   | `/login` | `{email, password}` | No    |
 | POST   | `/logout`| `{}`       | Yes            |
 
-
+### Resources (`/resources`)
+| method | endpoint | parameters | requires token |
+|--------|----------|------------|----------------|
+| GET    | `/`      | `{}`       | Yes            |
+| POST   | `/`      | `{ip_address, ram, cores, cpus, gpus, status, price, owner, createdBy, updatedBy, machine_name}`| Yes |
+| PUT    | `NOT IMPLEMENTED`| `{}` | Yes          |
+| DELETE | `/`      | `{resource_id}`| Yes        |
