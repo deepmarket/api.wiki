@@ -50,6 +50,10 @@
 |--------|-------------|------------|----------------|-----------------------------------------|
 | GET    | `/`         | `{}`       | Yes            | Gets all the jobs for the current user. |
 | GET    | `/{job_id}` | `{}`       | Yes            | Gets job <job_id> for the current user. |
-| POST   | `/`         | `{workers, \ncores, \nmemory, timeslot_id, price, source_files, input_files}` | Yes | Adds a job to be run. | 
+| POST   | `/`         | `{workers, 
+                           cores, 
+                           memory, 
+                           timeslot_id, 
+                           price, source_files, input_files}` | Yes | Adds a job to be run. | 
 | PUT    | `/{job_id}` | `{}`       | Yes            | NOT IMPLEMENTED                         |
 | DELETE | `/{job_id}` | `{}`       | Yes            | Deletes job with <job_id>               |
