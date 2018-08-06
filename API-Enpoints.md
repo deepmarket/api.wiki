@@ -27,9 +27,9 @@
 ### Account (`/account`)
 | method | endpoint | parameters | requires token |
 |--------|----------|------------|----------------|
-| POST   | `/`      | `{firstname, lastname, email, password}` | No |
-| PUT    | `/`      | Not Implemented | Yes |
-| DELETE | `/`      | `{}` |Yes |
+| POST   | `/account/`      | `{firstname, lastname, email, password}` | No |
+| PUT    | `/account/`      | Not Implemented | Yes |
+| DELETE | `/account/`      | `{}` |Yes |
 
 ### Authenticate (`/auth`)
 | method | endpoint | parameters | requires token |
