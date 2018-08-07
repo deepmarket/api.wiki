@@ -4,6 +4,7 @@
 - [authentication](#authenticate-auth)
 - [resources](#resources-resources)
 - [jobs](#jobs-jobs)
+- [pricing](#pricing-pricing)
 
 ##### All endpoints extend from `/api/v1`
 
@@ -54,3 +55,8 @@
 | POST   | `/`         | `{workers, cores, memory, timeslot_id, price, source_files, input_files}` | Yes | Adds a job to be run. | 
 | PUT    | `/{job_id}` | `{}`       | Yes            | *NOT IMPLEMENTED*                       |
 | DELETE | `/{job_id}` | `{}`       | Yes            | Deletes job with `job_id`               |
+
+### Pricing (`/pricing`)
+| method | endpoint    | parameters | requires token | Description                             |
+|--------|-------------|------------|----------------|-----------------------------------------|
+| GET    | `/`         | `{}`       | No             | Returns pricing data for the next 24hrs.|
