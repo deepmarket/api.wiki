@@ -28,35 +28,36 @@
 ### Account (`/account`)
 | method | endpoint | parameters | requires token |
 |--------|----------|------------|----------------|
-| POST   | `/account/`      | `{firstname, lastname, email, password}` | No |
-| PUT    | `/account/`      | Not Implemented | Yes |
-| DELETE | `/account/`      | `{}` |Yes |
+| POST   | `/account/`      | `{firstname, lastname, email, password}` | No  |
+| PUT    | `/account/`      | Not Implemented                          | Yes |
+| DELETE | `/account/`      | `{}`                                     |Yes |
 
 ### Authenticate (`/auth`)
 | method | endpoint | parameters | requires token |
 |--------|----------|------------|----------------|
-| POST   | `/login` | `{email, password}` | No    |
-| POST   | `/logout`| `{}`       | Yes            |
+| POST   | `/auth/login` | `{email, password}` | No  |
+| POST   | `/auth/logout`| `{}`                | Yes |
 
 ### Resources (`/resources`)
 | method | endpoint | parameters | requires token | Description                                  |
 |--------|----------|------------|----------------|----------------------------------------------|
-| GET    | `/`      | `{}`       | Yes            | Gets all the resources for the current user. |
-| POST   | `/`      | `{ip_address, ram, cores, cpus, gpus, price, machine_name}`| Yes | Adds a resource to the current users profile |
-| PUT    | `/`      | `{}`       | Yes            | *NOT IMPLEMENTED*                            |
+| GET    | `/resouces/`      | `{}`       | Yes            | Gets all the resources for the current user. |
+| POST   | `/resouces/`      | `{ip_address, ram, cores, cpus, gpus, price, machine_name}`| Yes | Adds a resource to the current users profile |
+| PUT    | `/resouces/{resource_id}`      | `{}`       | Yes            | *NOT IMPLEMENTED*                            |
 | DELETE | `/`      | `{resource_id}` | Yes       | **DEPRECATED**: Use `/{resource_id}` instead.|
-| DELETE | `/{resource_id}` | `{}` | Yes          | Deletes resources with `resource_id`         |
+| DELETE | `/resouces/{resource_id}` | `{}` | Yes          | Deletes resources with `resource_id`         |
 
 ### Jobs (`/jobs`)
 | method | endpoint    | parameters | requires token | Description                             |
 |--------|-------------|------------|----------------|-----------------------------------------|
-| GET    | `/`         | `{}`       | Yes            | Gets all the jobs for the current user. |
-| GET    | `/{job_id}` | `{}`       | Yes            | Gets job <job_id> for the current user. |
-| POST   | `/`         | `{workers, cores, memory, timeslot_id, price, source_files, input_files}` | Yes | Adds a job to be run. | 
-| PUT    | `/{job_id}` | `{}`       | Yes            | *NOT IMPLEMENTED*                       |
-| DELETE | `/{job_id}` | `{}`       | Yes            | Deletes job with `job_id`               |
+| GET    | `/jobs/`         | `{}`       | Yes            | Gets all the jobs for the current user. |
+| GET    | `/jobs/{job_id}` | `{}`       | Yes            | Gets job <job_id> for the current user. |
+| POST   | `/jobs/`         | `{workers, cores, memory, timeslot_id, price, source_files, input_files}` | Yes | Adds a job to be run. | 
+| PUT    | `/jobs/{job_id}` | `{}`       | Yes            | *NOT IMPLEMENTED*                       |
+| DELETE | `jobs/{job_id}`  | `{}`       | Yes            | Deletes job with `job_id`               |
 
 ### Pricing (`/pricing`)
 | method | endpoint    | parameters | requires token | Description                             |
 |--------|-------------|------------|----------------|-----------------------------------------|
-| GET    | `/`         | `{}`       | No             | Returns pricing data for the next 24hrs.|
+| GET    | `/pricing/` | `{}`       | No             | Returns pricing data for the next 24hrs.|
+| POST   | `/pricing/` | `TBD`      | yes            | Inserts price data to the database      |
