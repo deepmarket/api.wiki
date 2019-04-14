@@ -6,7 +6,7 @@
 - [jobs](#jobs-jobs)
 - [pricing](#pricing-pricing)
 
-##### All endpoints extend from `/api/v1`
+**_All endpoints extend from `/api/v1`_**
 
 ##### All Responses, at the very least, contain the following information:
 
