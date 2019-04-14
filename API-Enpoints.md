@@ -8,7 +8,7 @@
 
 **_All endpoints extend from `/api/v1`_**
 
-##### All Responses, at the very least, contain the following information:
+##### All Responses contain at least the following information:
 
 | Field          | Description                                                   |
 |----------------|---------------------------------------------------------------|
