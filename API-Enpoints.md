@@ -1,7 +1,7 @@
 #### Overview of the api's endpoints:
 
 - [account](#account-apiv1account)
-- [authentication](#authenticate-auth)
+- [authentication](#authentication-apiv1auth)
 - [resources](#resources-resources)
 - [jobs](#jobs-jobs)
 - [pricing](#pricing-pricing)
