@@ -142,8 +142,7 @@ curl --request POST --header 'Content-Type: application/json' --data '{"email": 
     "success": true,
     "error": null,
     "message": "Login successful",
-    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjODRhNmQ1OGVhZWE2ODYxM2NiN2UwZSIsImlhdCI6MTU1NzgwNTgxNX0.3bRd7VVaqU7g88Vr0HJVx1eLtMiX_ofQ3t_hZkQq98A",
-eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjZGI2YTBmMzY2NmY0MzM0ZjZlOTczMyIsImlhdCI6MTU1Nzg4NDAwMn0.ErlyRuWi5U7Qyg3_C9QtMLWMGxkTsUgtSuCmlI9YzKU
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjZGI2YTBmMzY2NmY0MzM0ZjZlOTczMyIsImlhdCI6MTU1Nzg4NDAwMn0.ErlyRuWi5U7Qyg3_C9QtMLWMGxkTsUgtSuCmlI9YzKU",
     "auth": true
 }
 ```
