@@ -80,7 +80,7 @@ $ curl --request GET --header 'x-access-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXV
 
 ***
 
-##### Update a user's account information
+##### Create a new account
 
 ###### Request 
 
