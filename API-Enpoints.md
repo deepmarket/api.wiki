@@ -179,13 +179,16 @@ An overview of the authentication endpoint functionality:
 | POST   | `/auth/logout`        | `{}`                | Yes            |
 
 ### Resources (`/resources`)
-| method | endpoint | parameters | requires token | Description                                  |
-|--------|----------|------------|----------------|----------------------------------------------|
-| GET    | `/resouces/`      | `{}`       | Yes            | Gets all the resources for the current user. |
-| POST   | `/resouces/`      | `{ip_address, ram, cores, cpus, gpus, price, machine_name}`| Yes | Adds a resource to the current users profile |
-| PUT    | `/resouces/{resource_id}`      | `{}`       | Yes            | *NOT IMPLEMENTED*                            |
-| DELETE | `/`      | `{resource_id}` | Yes       | **DEPRECATED**: Use `/{resource_id}` instead.|
-| DELETE | `/resouces/{resource_id}` | `{}` | Yes          | Deletes resources with `resource_id`         |
+
+An overview of the resources endpoint:
+
+| method | endpoint                   | parameters                                                  | requires token | notes                                         |
+|--------|----------------------------|-------------------------------------------------------------|----------------|-----------------------------------------------|
+| GET    | `/resources/`              | `{}`                                                        | True           |                                               |
+| POST   | `/resources/`              | `{ip_address, ram, cores, cpus, gpus, price, machine_name}` | True           |                                               |
+| PUT    | `/resources/{resource_id}` | `{}`                                                        | True           |                                               |
+| DELETE | `/resources/`              | `{}`                                                        | True           | **deprecated**: Use `/{resource_id}` instead. |
+| DELETE | `/resources/{resource_id}` | `{}`                                                        | True           |                                               |
 
 ### Jobs (`/jobs`)
 | method | endpoint    | parameters | requires token | Description                             |
