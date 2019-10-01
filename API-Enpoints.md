@@ -125,14 +125,14 @@ An overview of the account endpoint functionality:
 
 ### Authentication (`/api/v1/auth`)
 
-##### Login to the application (i.e. generate an auth token)
+##### `/auth/login` Login to the application (i.e. generate an auth token)
 
 ###### Request 
-`POST https://api.deepmarket.cs.pdx.edu/api/v1/auth/login/`
+`POST https://api.deepmarket.cs.pdx.edu/api/v1/auth/login`
 
 Using `curl`
 ```curl
-curl --request POST --header 'Content-Type: application/json' --data '{"email": "barbara@email.com", "password": "password"}' https://api.deepmarket.cs.pdx.edu/api/v1/auth/login/
+curl --request POST --header 'Content-Type: application/json' --data '{"email": "barbara@email.com", "password": "password"}' https://api.deepmarket.cs.pdx.edu/api/v1/auth/login
 ```
 
 ###### Response
@@ -149,14 +149,14 @@ curl --request POST --header 'Content-Type: application/json' --data '{"email": 
 
 ***
 
-##### Logout from the application (i.e. invalidate given auth tokens)
+##### `/auth/logout` Logout from the application (i.e. invalidate given auth tokens)
 
 ###### Request
-`POST https://api.deepmarket.cs.pdx.edu/api/v1/auth/login/`
+`POST https://api.deepmarket.cs.pdx.edu/api/v1/auth/logout`
 
 Using `curl`
 ```bash
-curl --request POST --header 'x-access-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjZGI2YTBmMzY2NmY0MzM0ZjZlOTczMyIsImlhdCI6MTU1Nzg4NDAwMn0.ErlyRuWi5U7Qyg3_C9QtMLWMGxkTsUgtSuCmlI9YzKU'
+curl --request POST --header 'x-access-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjZGI2YTBmMzY2NmY0MzM0ZjZlOTczMyIsImlhdCI6MTU1Nzg4NDAwMn0.ErlyRuWi5U7Qyg3_C9QtMLWMGxkTsUgtSuCmlI9YzKU' https://api.deepmarket.cs.pdx.edu/api/v1/auth/logout
 ```
 
 ###### Response 
@@ -171,12 +171,34 @@ curl --request POST --header 'x-access-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVC
 }
 ```
 
+##### `/auth/refresh` Get a new token from the API (refresh token)
+
+###### Request
+`POST https://api.deepmarket.cs.pdx.edu/api/v1/auth/refresh`
+
+Using `curl`
+```bash
+curl --request POST --header 'x-access-token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjZGI2YTBmMzY2NmY0MzM0ZjZlOTczMyIsImlhdCI6MTU1Nzg4NDAwMn0.ErlyRuWi5U7Qyg3_C9QtMLWMGxkTsUgtSuCmlI9YzKU' https://api.deepmarket.cs.pdx.edu/api/v1/auth/refresh
+```
+###### Response
+
+```bash
+{
+    "success": true,
+    "error": null,
+    "message": "Refresh successful",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjVjODRhNmQ1OGVhZWE2ODYxM2NiN2UwZSIsImlhdCI6MTU2OTkwMDQ0OCwiZXhwIjoxNTY5OTAwNDU4LCJpc3MiOiJodHRwczovL2RlZXBtYXJrZXQuY3MucGR4LmVkdSJ9.2Dtykgxo6lATwX4YIp6eV3i-JC_fIcIHjgh5lJiE1cU",
+    "auth": true
+}
+```
+
 An overview of the authentication endpoint functionality:
 
 | method | endpoint              | parameters          | requires token |  
 |--------|-----------------------|---------------------|----------------|
 | POST   | `/auth/login`         | `{email, password}` | No             |
 | POST   | `/auth/logout`        | `{}`                | Yes            |
+| POST   | `/auth/refresh`       | `{}`                | Yes            |
 
 ### Resources (`/resources`)
 
